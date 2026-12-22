@@ -2,6 +2,8 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -111,16 +113,16 @@ namespace BossChecklist.UIElements
 
 			if (expanded) {
 				string info = boss.DisplaySpawnInfo;
-				int hoveredSnippet = -1;
-				TextSnippet[] textSnippets = ChatManager.ParseMessage(info, Color.White).ToArray();
+				List<TextSnippet> textSnippets = ChatManager.ParseMessage(info, Color.White);
 				ChatManager.ConvertNormalSnippets(textSnippets);
+				List<PositionedSnippet> layout = ChatManager.LayoutSnippets(FontAssets.MouseText.Value, textSnippets, new Vector2(infoScaleX, infoScaleY), hitbox.Width - (7 * 2)).ToList();
 
 				foreach (Vector2 direction in ChatManager.ShadowDirections) {
-					ChatManager.DrawColorCodedStringShadow(Main.spriteBatch, FontAssets.MouseText.Value, textSnippets, new Vector2(2, 15 + 3) + hitbox.TopLeft() + direction * 1,
-						Color.Black, 0f, Vector2.Zero, new Vector2(infoScaleX, infoScaleY), hitbox.Width - (7 * 2), 1);
+					ChatManager.DrawColorCodedStringShadow(Main.spriteBatch, FontAssets.MouseText.Value, layout, new Vector2(2, 15 + 3) + hitbox.TopLeft() + direction * 1,
+						Color.Black, 0f, Vector2.Zero, new Vector2(infoScaleX, infoScaleY), 1);
 				}
-				Vector2 size = ChatManager.DrawColorCodedString(Main.spriteBatch, FontAssets.MouseText.Value, textSnippets,
-					new Vector2(2, 15 + 3) + hitbox.TopLeft(), Color.White, 0f, Vector2.Zero, new Vector2(infoScaleX, infoScaleY), out hoveredSnippet, hitbox.Width - (7 * 2), false);
+				ChatManager.DrawColorCodedString(Main.spriteBatch, FontAssets.MouseText.Value, layout,
+					new Vector2(2, 15 + 3) + hitbox.TopLeft(), 0f, Vector2.Zero, new Vector2(infoScaleX, infoScaleY), out int hoveredSnippet);
 
 				if (hoveredSnippet > -1) {
 					// because of draw order, we'll do the hover later.
@@ -132,7 +134,7 @@ namespace BossChecklist.UIElements
 					//}
 				}
 
-				float newSize = size.Y - hitbox.Y;
+				float newSize = 15 + 3 + layout.LastOrDefault().Position.Y;
 				if (newSize != descriptionHeight) {
 					descriptionHeight = newSize;
 					Height.Pixels = 15 + (2 * 3) + descriptionHeight;

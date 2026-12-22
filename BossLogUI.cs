@@ -1180,7 +1180,7 @@ namespace BossChecklist
 				// Determine all banner ids and prevent duplicates for event entries
 				if (GetLogEntryInfo.type == EntryType.Event) {
 					foreach (int npc in GetLogEntryInfo.npcIDs) {
-						int bannerID = Item.NPCtoBanner(npc);
+						int bannerID = BannerSystem.NPCtoBanner(npc);
 						if (!EventEntryNPCBannerIDList.Contains(bannerID))
 							EventEntryNPCBannerIDList.Add(bannerID);
 					}

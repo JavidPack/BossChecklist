@@ -83,6 +83,7 @@ namespace BossChecklist.UIElements
 			//float offset = 0;
 			TextSnippet[] texts;
 			foreach (var snippetList in drawTextSnippets) {
+				ChatManager.ConvertNormalSnippets(snippetList);
 				texts = snippetList.ToArray();
 				float snippetListHeight = ChatManager.GetStringSize(font, texts, Vector2.One).Y;
 				//Main.NewText($"Y: {ChatManager.GetStringSize(font, texts, Vector2.One).X}");
@@ -90,7 +91,6 @@ namespace BossChecklist.UIElements
 					//foreach (var snippet in snippetList)
 					//{
 					int hoveredSnippet = -1;
-					ChatManager.ConvertNormalSnippets(texts);
 					ChatManager.DrawColorCodedStringWithShadow(spriteBatch, font, texts, new Vector2(space.X, space.Y + position /*+ offset*/), 0f, Vector2.Zero, Vector2.One, out hoveredSnippet);
 					//offset += 20;
 					//offset += texts.Max(t => (int)ChatManager.GetStringSize(FontAssets.MouseText, texts, Vector2.One).X);
