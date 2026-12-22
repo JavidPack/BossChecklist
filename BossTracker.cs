@@ -506,7 +506,7 @@ namespace BossChecklist
 					{ ItemID.KingSlimePetItem, CollectibleType.MasterPet },
 					{ ItemID.KingSlimeTrophy, CollectibleType.Trophy },
 					{ ItemID.KingSlimeMask, CollectibleType.Mask },
-					{ ItemID.MusicBoxBoss1, CollectibleType.Music },
+					{ ItemID.MusicBoxKingSlime, CollectibleType.Music },
 					{ ItemID.MusicBoxOWBoss1, CollectibleType.Music },
 				}
 			},
@@ -528,7 +528,7 @@ namespace BossChecklist
 					{ ItemID.EaterOfWorldsPetItem, CollectibleType.MasterPet },
 					{ ItemID.EaterofWorldsTrophy, CollectibleType.Trophy },
 					{ ItemID.EaterMask, CollectibleType.Mask },
-					{ ItemID.MusicBoxBoss1, CollectibleType.Music },
+					{ ItemID.MusicBoxEaterOfWorlds, CollectibleType.Music },
 					{ ItemID.MusicBoxOWBoss1, CollectibleType.Music },
 					{ ItemID.EatersBone, CollectibleType.Generic },
 				}
@@ -550,7 +550,7 @@ namespace BossChecklist
 					{ ItemID.QueenBeePetItem, CollectibleType.MasterPet },
 					{ ItemID.QueenBeeTrophy, CollectibleType.Trophy },
 					{ ItemID.BeeMask, CollectibleType.Mask },
-					{ ItemID.MusicBoxBoss5, CollectibleType.Music },
+					{ ItemID.MusicBoxQueenBee, CollectibleType.Music },
 					{ ItemID.MusicBoxOWBoss1, CollectibleType.Music },
 					{ ItemID.Nectar, CollectibleType.Generic },
 				}
@@ -561,7 +561,7 @@ namespace BossChecklist
 					{ ItemID.SkeletronPetItem, CollectibleType.MasterPet },
 					{ ItemID.SkeletronTrophy, CollectibleType.Trophy },
 					{ ItemID.SkeletronMask, CollectibleType.Mask },
-					{ ItemID.MusicBoxBoss1, CollectibleType.Music },
+					{ ItemID.MusicBoxSkeletron, CollectibleType.Music },
 					{ ItemID.MusicBoxOWBoss1, CollectibleType.Music },
 					{ ItemID.ChippysCouch, CollectibleType.Generic },
 				}
@@ -604,7 +604,7 @@ namespace BossChecklist
 					{ ItemID.RetinazerTrophy, CollectibleType.Trophy },
 					{ ItemID.SpazmatismTrophy, CollectibleType.Trophy },
 					{ ItemID.TwinMask, CollectibleType.Mask },
-					{ ItemID.MusicBoxBoss2, CollectibleType.Music },
+					{ ItemID.MusicBoxTwins, CollectibleType.Music },
 					{ ItemID.MusicBoxOWBoss2, CollectibleType.Music },
 				}
 			},
@@ -614,7 +614,7 @@ namespace BossChecklist
 					{ ItemID.DestroyerPetItem, CollectibleType.MasterPet },
 					{ ItemID.DestroyerTrophy, CollectibleType.Trophy },
 					{ ItemID.DestroyerMask, CollectibleType.Mask },
-					{ ItemID.MusicBoxBoss3, CollectibleType.Music },
+					{ ItemID.MusicBoxDestroyer, CollectibleType.Music },
 					{ ItemID.MusicBoxOWBoss2, CollectibleType.Music },
 				}
 			},
@@ -624,7 +624,7 @@ namespace BossChecklist
 					{ ItemID.SkeletronPrimePetItem, CollectibleType.MasterPet },
 					{ ItemID.SkeletronPrimeTrophy, CollectibleType.Trophy },
 					{ ItemID.SkeletronPrimeMask, CollectibleType.Mask },
-					{ ItemID.MusicBoxBoss1, CollectibleType.Music },
+					{ ItemID.MusicBoxSkeletronPrime, CollectibleType.Music },
 					{ ItemID.MusicBoxOWBoss2, CollectibleType.Music },
 				}
 			},
@@ -687,7 +687,7 @@ namespace BossChecklist
 					{ ItemID.LunaticCultistPetItem, CollectibleType.MasterPet },
 					{ ItemID.AncientCultistTrophy, CollectibleType.Trophy },
 					{ ItemID.BossMaskCultist, CollectibleType.Mask },
-					{ ItemID.MusicBoxBoss5, CollectibleType.Music },
+					{ ItemID.MusicBoxLunaticCultist, CollectibleType.Music },
 					{ ItemID.MusicBoxOWBoss2, CollectibleType.Music },
 				}
 			},
@@ -778,7 +778,7 @@ namespace BossChecklist
 			#region Event Collectibles
 			{ "Terraria TorchGod",
 				new Dictionary<int, CollectibleType>() {
-					{ ItemID.MusicBoxBoss3, CollectibleType.Music },
+					{ ItemID.MusicBoxTorchGod, CollectibleType.Music },
 					{ ItemID.MusicBoxOWWallOfFlesh, CollectibleType.Music },
 				}
 			},
@@ -1064,6 +1064,18 @@ namespace BossChecklist
 			ItemID.MusicBoxUndergroundDesert,
 			ItemID.MusicBoxCredits, // Journey's End
 			ItemID.MusicBoxTitle,
+			ItemID.MusicBoxKingSlime,
+			ItemID.MusicBoxEaterOfWorlds,
+			ItemID.MusicBoxQueenBee,
+			ItemID.MusicBoxQueenBeeAlt,
+			ItemID.MusicBoxSkeletron,
+			ItemID.MusicBoxTwins,
+			ItemID.MusicBoxDestroyer,
+			ItemID.MusicBoxSkeletronPrime,
+			ItemID.MusicBoxLunaticCultist,
+			ItemID.MusicBoxTorchGod,
+			ItemID.MusicBoxTorchGodAlt,
+			ItemID.MusicBoxRainbowBoulder,
 		};
 
 		public readonly List<int> otherWorldMusicBoxTypes = new List<int>() {
