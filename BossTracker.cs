@@ -645,7 +645,7 @@ namespace BossChecklist
 					{ ItemID.GolemPetItem, CollectibleType.MasterPet },
 					{ ItemID.GolemTrophy, CollectibleType.Trophy },
 					{ ItemID.GolemMask, CollectibleType.Mask },
-					{ ItemID.MusicBoxBoss5, CollectibleType.Music },
+					{ ItemID.MusicBoxBoss4, CollectibleType.Music },
 					{ ItemID.MusicBoxOWBoss2, CollectibleType.Music },
 				}
 			},
