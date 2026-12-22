@@ -874,8 +874,8 @@ namespace BossChecklist.UIElements
 								const int maxBannersPerRow = 12;
 
 								foreach (int bannerID in LogUI.EventEntryNPCBannerIDList) {
-									int npcID = Item.BannerToNPC(bannerID);
-									int bannerItem = Item.BannerToItem(bannerID);
+									int npcID = BannerSystem.BannerToNPC(bannerID);
+									int bannerItem = BannerSystem.BannerToItem(bannerID);
 
 									if (bannerID <= 0 || bannerItem <= 0 || !ContentSamples.ItemsByType.TryGetValue(bannerItem, out Item item) || item?.createTile <= -1)
 										continue; // a banner is not assigned or is invalid
@@ -889,7 +889,7 @@ namespace BossChecklist.UIElements
 									Asset<Texture2D> banner = TextureAssets.Tile[bannerTile];
 									Main.instance.LoadTiles(bannerTile);
 
-									bool reachedKillCount = NPC.killCount[bannerID] >= ItemID.Sets.KillsToBanner[bannerItem];
+									bool reachedKillCount = BannerSystem.killCount[bannerID] >= ItemID.Sets.KillsToBanner[bannerItem];
 									Color bannerColor = reachedKillCount ? Color.White : masked ? Color.Black : BossLogUI.faded;
 
 									if (banner is null)
@@ -919,9 +919,9 @@ namespace BossChecklist.UIElements
 
 										if (Main.MouseScreen.Between(bannerPos.TopLeft(), bannerPos.BottomRight())) {
 											string npcName = masked ? "???" : Lang.GetNPCNameValue(npcID);
-											string killcount = $"\n{NPC.killCount[Item.NPCtoBanner(npcID)]}";
+											string killcount = $"\n{BannerSystem.killCount[BannerSystem.NPCtoBanner(npcID)]}";
 											if (!reachedKillCount) {
-												killcount += $" / {ItemID.Sets.KillsToBanner[Item.BannerToItem(bannerID)]}";
+												killcount += $" / {ItemID.Sets.KillsToBanner[BannerSystem.BannerToItem(bannerID)]}";
 											}
 											BossLogSystem.Instance.UIHoverText = npcName + killcount;
 										}
@@ -1622,16 +1622,17 @@ namespace BossChecklist.UIElements
 			public override void Draw(SpriteBatch spriteBatch) {
 				Rectangle hitbox = new Rectangle((int)GetInnerDimensions().X, (int)GetInnerDimensions().Y, (int)Width.Pixels, 100);
 ;
-				TextSnippet[] textSnippets = ChatManager.ParseMessage(BossLogUI.GetLogLocalization(text), Color.White).ToArray();
+				List<TextSnippet> textSnippets = ChatManager.ParseMessage(BossLogUI.GetLogLocalization(text), Color.White);
 				ChatManager.ConvertNormalSnippets(textSnippets);
+				List<PositionedSnippet> layout = ChatManager.LayoutSnippets(FontAssets.MouseText.Value, textSnippets, new Vector2(infoScaleX, infoScaleY), hitbox.Width - (7 * 2)).ToList();
 
 				foreach (Vector2 direction in ChatManager.ShadowDirections) {
-					ChatManager.DrawColorCodedStringShadow(Main.spriteBatch, FontAssets.MouseText.Value, textSnippets, new Vector2(2, 15 + 3) + hitbox.TopLeft() + direction * 1,
-						Color.Black, 0f, Vector2.Zero, new Vector2(infoScaleX, infoScaleY), hitbox.Width - (7 * 2), 1);
+					ChatManager.DrawColorCodedStringShadow(Main.spriteBatch, FontAssets.MouseText.Value, layout, new Vector2(2, 15 + 3) + hitbox.TopLeft() + direction * 1,
+						Color.Black, 0f, Vector2.Zero, new Vector2(infoScaleX, infoScaleY), 1);
 				}
 
-				ChatManager.DrawColorCodedString(Main.spriteBatch, FontAssets.MouseText.Value, textSnippets, new Vector2(2, 15 + 3) + hitbox.TopLeft(),
-					Color.White, 0f, Vector2.Zero, new Vector2(infoScaleX, infoScaleY), out _, hitbox.Width - (7 * 2), false);
+				ChatManager.DrawColorCodedString(Main.spriteBatch, FontAssets.MouseText.Value, layout, new Vector2(2, 15 + 3) + hitbox.TopLeft(),
+					0f, Vector2.Zero, new Vector2(infoScaleX, infoScaleY), out _);
 			}
 		}
 	}

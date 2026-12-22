@@ -329,7 +329,7 @@ namespace BossChecklist.Systems
 				SoundEngine.PlaySound(SoundID.MaxMana); // Timer sounds when a player is about to respawn
 		}
 
-		public override bool OnPickup(Item item) {
+		public override bool OnPickup(WorldItem item) {
 			if (Main.netMode == NetmodeID.Server || Player.whoAmI == 255)
 				return base.OnPickup(item);
 
@@ -350,7 +350,7 @@ namespace BossChecklist.Systems
 				// If the player has obtained the boss drop item, appearing before the research item tooltip
 				if (Main.LocalPlayer.GetModPlayer<BossLogModPlayer>().BossItemsCollected.Any(x => x.Type == item.type)) {
 					var ObtainedItemTooltip = new TooltipLine(Mod, "BossLog_Obtained", "✓ " + Mod.GetLocalization("Log.LootAndCollection.Obtained")) {
-						OverrideColor = Main.teamColor[4]
+						Color = Main.teamColor[4]
 					};
 					tooltips.Insert(ResearchToolTipIndex != -1 ? ResearchToolTipIndex : tooltips.Count, ObtainedItemTooltip);
 				}
@@ -360,7 +360,7 @@ namespace BossChecklist.Systems
 					bool isResearched = Main.LocalPlayer.GetModPlayer<BossLogModPlayer>().IsItemResearched(item.type);
 					string text2 = isResearched ? Mod.GetLocalization("Log.LootAndCollection.Researched").Value : Language.GetTextValue("CommonItemTooltip.CreativeSacrificeNeeded", max - count);
 					var ResearchItemTooltip = new TooltipLine(Mod, "BossLog_Researched", (isResearched ? "✓ " : "") + text2) {
-						OverrideColor = isResearched ? Main.teamColor[4] : Colors.JourneyMode
+						Color = isResearched ? Main.teamColor[4] : Colors.JourneyMode
 					};
 					tooltips.Insert(tooltips.Count, ResearchItemTooltip);
 				}

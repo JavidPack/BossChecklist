@@ -15,7 +15,7 @@ namespace BossChecklist
 			if (BossChecklist.FeatureConfig.ItemMapDrawingEnabled is false || Main.item is null)
 				return; // loop through items only if at least one of the configs is enabled
 
-			foreach (Item item in Main.ActiveItems) {
+			foreach (WorldItem item in Main.ActiveItems) {
 				if (!IsWhitelistedItem(item.type))
 					continue; // do not draw items that are inacive or not whitelisted
 
@@ -34,7 +34,7 @@ namespace BossChecklist
 					(byte)(itemFrame.Y / Math.Max(1, itemTexture.Height / Math.Max(1, rows))));
 
 				if (context.Draw(itemTexture, item.VisualPosition / 16, Color.White, spriteFrame, 1f, 1.2f, Alignment.Center).IsMouseOver)
-					text = item.HoverName; // Display the item's hover name when hovering over the icon
+					text = item.inner.HoverName; // Display the item's hover name when hovering over the icon
 			}
 		}
 
@@ -45,7 +45,7 @@ namespace BossChecklist
 			else if (type == ItemID.ShadowScale || type == ItemID.TissueSample) {
 				return BossChecklist.FeatureConfig.ScalesOnMap;
 			}
-			else if (RecipeGroup.recipeGroups[RecipeGroupID.Fragment].ValidItems.Contains(type)) {
+			else if (RecipeGroups.Fragment.ValidItems.Contains(type)) {
 				return BossChecklist.FeatureConfig.FragmentsOnMap;
 			}
 			return false;
