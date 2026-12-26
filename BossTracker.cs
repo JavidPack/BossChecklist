@@ -14,24 +14,24 @@ namespace BossChecklist
 {
 	internal class BossTracker {
 		// Bosses
-		public const float KingSlime = 1f;
-		public const float EyeOfCthulhu = 2f;
-		public const float EaterOfWorlds = 3f;
-		public const float QueenBee = 4f;
-		public const float Skeletron = 5f;
-		public const float DeerClops = 6f;
-		public const float WallOfFlesh = 7f;
-		public const float QueenSlime = 8f;
-		public const float TheTwins = 9f;
-		public const float TheDestroyer = 10f;
-		public const float SkeletronPrime = 11f;
-		public const float Plantera = 12f;
-		public const float Golem = 13f;
-		public const float DukeFishron = 14f;
-		public const float EmpressOfLight = 15f;
-		public const float Betsy = 16f;
-		public const float LunaticCultist = 17f;
-		public const float Moonlord = 18f;
+		public const float KingSlime = 0.8f;
+		public const float EyeOfCthulhu = 1.5f;
+		public const float EaterOfWorlds = 2.25f;
+		public const float QueenBee = 3.0f;
+		public const float Skeletron = 4f;
+		public const float DeerClops = 4.5f;
+		public const float WallOfFlesh = 5f;
+		public const float QueenSlime = 5.1f;
+		public const float TheTwins = 8.5f;
+		public const float TheDestroyer = 10.5f;
+		public const float SkeletronPrime = 9.5f;
+		public const float Plantera = 11f;
+		public const float Golem = 12.5f;
+		public const float DukeFishron = 15f;
+		public const float EmpressOfLight = 13.5f;
+		public const float Betsy = 14.5f;
+		public const float LunaticCultist = 16.5f;
+		public const float Moonlord = 17f;
 
 		// Mini-bosses and Events
 		public const float TorchGod = 1.5f;
@@ -39,7 +39,7 @@ namespace BossChecklist
 		public const float GoblinArmy = 3.33f;
 		public const float OldOnesArmy = 3.66f;
 		public const float DarkMage = OldOnesArmy + 0.01f;
-		public const float Ogre = SkeletronPrime + 0.01f; // Unlocked once a mechanical boss has been defeated
+		public const float Ogre = TheDestroyer + 0.01f; // Unlocked once a mechanical boss has been defeated
 		public const float FrostLegion = 7.33f;
 		public const float PirateInvasion = 7.66f;
 		public const float PirateShip = PirateInvasion + 0.01f;
